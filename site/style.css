@@ -27,7 +27,7 @@ header { margin-bottom: 2rem; }
 h1 { font-weight: 500; font-size: 2.4rem; margin: 0; }
 .role { margin: 0.1rem 0 0.75rem; font-style: italic; }
 
-/* Links: one plain line, separated by dots */
+/* Links: one plain line, separated by spacing */
 nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 nav a { text-decoration: none; }
 nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
@@ -52,6 +52,8 @@ summary::-webkit-details-marker { display: none; }
 details p { margin: 0.4rem 0 0; padding-left: 1rem; border-left: 1px solid var(--text); font-size: 1.05rem; }
 
 .plain li { margin-bottom: 0.35rem; }
+
+#work-in-progress .folder-line { margin: 0 0 1.1rem; }
 .course { display: inline-block; min-width: 6rem; }
 
 footer { margin-top: 3.5rem; font-size: 0.95rem; }
@@ -70,4 +72,7 @@ nav:not(:has(a:not([href=""]))) { display: none; }
 details:has(p:empty) { display: none; }
 ul.pubs:not(:has(> li)), ul.plain:not(:has(> li)) { display: none; }
 h3:not(:has(+ ul > li)) { display: none; }
-section:not(:has(li)):not(.about) { display: none; }
+section:not(:has(li)):not(.about):not(#work-in-progress) { display: none; }
+/* Work in progress: shown once the folder link or a listed draft is filled in */
+#work-in-progress .folder-line:has(> a.folder[href=""]) { display: none; }
+#work-in-progress:not(:has(li)):has(a.folder[href=""]) { display: none; }
