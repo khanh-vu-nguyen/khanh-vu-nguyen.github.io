@@ -58,6 +58,32 @@ details p { margin: 0.4rem 0 0; padding-left: 1rem; border-left: 1px solid var(-
 
 footer { margin-top: 3.5rem; font-size: 0.95rem; }
 
+/* CV page (cv.html, built from site/cv.md when the site is published) */
+h1 a { color: inherit; text-decoration: none; }
+h1 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.cv-body { overflow-wrap: break-word; }
+.cv-body h1, .cv-body h2 { font-weight: 500; font-size: 1.45rem; margin: 2.25rem 0 0.75rem; }
+.cv-body h3 { margin: 1.25rem 0 0.4rem; }
+.cv-body p { margin: 0 0 0.75rem; }
+.cv-body ul, .cv-body ol { margin: 0 0 0.75rem; }
+.cv-body ol { padding-left: 1.5rem; }
+.cv-body li { margin-bottom: 0.35rem; }
+.cv-body li > ul, .cv-body li > ol { margin: 0.35rem 0 0; padding-left: 1.25rem; }
+.cv-body table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; }
+.cv-body th, .cv-body td { text-align: left; vertical-align: top; padding: 0 1rem 0.5rem 0; overflow-wrap: anywhere; }
+.cv-body th { font-weight: 500; }
+.cv-body hr { border: 0; margin: 1.5rem 0; }
+@media (min-width: 561px) {
+  .cv-body td:first-child { white-space: nowrap; width: 1%; }
+}
+/* On phones, each table row becomes a short block: the date above its entry */
+@media (max-width: 560px) {
+  .cv-body table, .cv-body tbody, .cv-body tr, .cv-body td { display: block; width: auto; }
+  .cv-body thead { display: none; }
+  .cv-body tr { margin-bottom: 0.75rem; }
+  .cv-body td { padding: 0; }
+}
+
 @media (max-width: 560px) {
   main { padding-top: 2.5rem; }
   h1 { font-size: 2rem; }
@@ -71,7 +97,7 @@ p:empty, .role:empty, .venue:empty, h1:empty { display: none; }
 nav:not(:has(a:not([href=""]))) { display: none; }
 details:has(p:empty) { display: none; }
 ul.pubs:not(:has(> li)), ul.plain:not(:has(> li)) { display: none; }
-h3:not(:has(+ ul > li)) { display: none; }
+#research h3:not(:has(+ ul > li)) { display: none; }
 section:not(:has(li)):not(.about):not(#work-in-progress) { display: none; }
 /* Work in progress: shown once the folder link or a listed draft is filled in */
 #work-in-progress .folder-line:has(> a.folder[href=""]) { display: none; }
