@@ -16,6 +16,9 @@ cv.pdf. A CV link you filled in yourself is left alone.
 
 Email addresses in cv.md, written with @ or [at], are shown with [at] and made
 clickable by script.js, the same way as on the home page.
+
+The note to automated agents in the home page footer (<p class="bot-note">) is
+repeated at the foot of the CV page, so it only needs editing in index.html.
 """
 import html
 import re
@@ -59,7 +62,7 @@ $body
 
     <footer>
       <p id="updated"></p>
-    </footer>
+$bot_note    </footer>
   </main>
   <script src="script.js"></script>
 </body>
@@ -94,11 +97,15 @@ def build_cv_page(md_path, has_pdf, index):
     found = re.search(r'<link rel="canonical" href="([^"]+)">', index)
     canonical = ('  <link rel="canonical" href="%scv.html">\n' % found.group(1)) if found else ''
     pdf_link = '      <nav><a href="cv.pdf">PDF</a></nav>\n' if has_pdf else ''
+    # Repeat the home page's note to automated agents, unless it is removed or commented out
+    found = re.search(r'<p\b[^>]*\bclass="bot-note"[^>]*>.*?</p>',
+                      re.sub(r'<!--.*?-->', '', index, flags=re.S), re.S)
+    bot_note = ('      %s\n' % found.group(0)) if found else ''
 
     page = PAGE
     for key, value in (('$title_name', title_name), ('$title', title_name + ', CV'),
                        ('$canonical', canonical), ('$pdf_link', pdf_link),
-                       ('$name', name), ('$body', body)):
+                       ('$bot_note', bot_note), ('$name', name), ('$body', body)):
         page = page.replace(key, value)
     return page
 
